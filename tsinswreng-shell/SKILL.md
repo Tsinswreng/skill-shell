@@ -61,7 +61,25 @@ EOF
 
 ## 複雜腳本用CsSh寫
 
-需要寫臨時的複雜腳本時用CsSh寫 .csx文件, 用dotnet-script執行。 不用pwsh/bash等來寫。 bash/pwsh能做的事情 CsSh全都能做。 具體寫法看tsinswreng-cssh skill。 注意應按需加載skill, 當你不需要寫時就不要浪費時間讀無關skill。
+需要寫臨時的複雜腳本時用CsSh寫, 用dotnet-script執行。
+
+- 要麼寫.csx文件然後`dotnet-script MyScript.csx`
+- 要麼
+  ```sh
+  dotnet-script eval <<'CSX'
+  #r "nuget: Tsinswreng.CsSh, 0.3.0-alpha"
+  #nullable enable
+  using Tsinswreng.CsSh;
+  using static Tsinswreng.CsSh.ShGlobal;
+  using CT = System.Threading.CancellationToken;
+  CT Ct = default;
+  
+  //腳本正文...
+  Echo($"Hello from CsSh! Current Working Directory is {Pwd()}");
+  CSX
+  ```
+
+不用pwsh/bash/python/nodejs等來寫。 bash/pwsh/python/nodejs能做的事情 CsSh全都能做。 具體寫法看tsinswreng-cssh skill。 注意應按需加載skill, 當你不需要寫時就不要浪費時間讀無關skill。
 
 當腳本代碼行數超過16行你就應該考慮用CsSh寫。
 
