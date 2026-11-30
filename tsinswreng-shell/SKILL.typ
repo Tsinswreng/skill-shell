@@ -80,21 +80,20 @@ EOF
 
 #H[複雜腳本用CsSh寫][
 	需要寫臨時的複雜腳本時用CsSh寫,
-	用dotnet-script執行。
-	- 要麼寫.csx文件然後`dotnet-script MyScript.csx`
+	用dotnet執行。
+	- 要麼寫.cs文件然後`dotnet MyScript.cs`
 	- #[要麼
 	```sh
-dotnet-script eval <<'CSX'
-#r "nuget: Tsinswreng.CsSh, 0.3.0-alpha"
-#nullable enable
-using Tsinswreng.CsSh;
-using static Tsinswreng.CsSh.ShGlobal;
-using CT = System.Threading.CancellationToken;
-CT Ct = default;
+	dotnet run - <<'TSWG'
+	#:package Tsinswreng.CsSh@0.3.0-alpha
+	using Tsinswreng.CsSh;
+	using static Tsinswreng.CsSh.ShGlobal;
+	using CT = System.Threading.CancellationToken;
+	CT Ct = default;
 
-//腳本正文...
-Echo($"Hello from CsSh! Current Working Directory is {Pwd()}");
-CSX
+	//腳本正文...
+	Echo($"Hello from CsSh! Current Working Directory is {Pwd()}");
+	TSWG
 	```
 	]
 	不用pwsh/bash/python/nodejs等來寫。
