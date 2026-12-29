@@ -70,14 +70,7 @@ EOF
 - 要麼
   ```sh
   dotnet run - <<'TSWG'
-  #:package Tsinswreng.CsSh@0.3.0-alpha
-  using Tsinswreng.CsSh;
-  using static Tsinswreng.CsSh.ShGlobal;
-  using CT = System.Threading.CancellationToken;
-  CT Ct = default;
-  
-  //腳本正文...
-  Echo($"Hello from CsSh! Current Working Directory is {Pwd()}");
+  ...
   TSWG
   ```
 
